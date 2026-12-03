@@ -64,6 +64,12 @@ map("n", "<C-j>", function() navigate("j", "D") end, { desc = "Go to split/pane 
 map("n", "<C-k>", function() navigate("k", "U") end, { desc = "Go to split/pane above" })
 map("n", "<C-l>", function() navigate("l", "R") end, { desc = "Go to split/pane right" })
 
+-- Toggle comments with <leader>/ (current line, or every line of a visual
+-- selection). Wraps Neovim's built-in commenting, which picks the comment
+-- style from the filetype; gcc / gc{motion} keep working too.
+map("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment on line" })
+map("x", "<leader>/", "gc", { remap = true, desc = "Toggle comment on selection" })
+
 -- Copy "file:line" to clipboard — handy for pointing an AI/coworker at a spot.
 -- Keep <leader>c free of longer <leader>c... maps, or it waits timeoutlen.
 map("n", "<leader>c", function()
@@ -185,6 +191,37 @@ require("lazy").setup({
 
   -- Vim Fugitive: :Git, blame, diff splits
   { "tpope/vim-fugitive" },
+
+  -- Mini.pairs: auto-close (), [], {}, "", '' and `` in insert mode. Typing
+  -- the closer next to an existing one jumps over it, <BS> between a pair
+  -- deletes both, <CR> between a pair opens an indented block. ' is not
+  -- paired right after a letter, so contractions like don't stay intact.
+  {
+    "nvim-mini/mini.pairs",
+    event = "InsertEnter",
+    opts = {},
+  },
+
+  -- Blink.cmp: completion menu while typing (function names, variables...)
+  --   from the LSP (pyright), words in open buffers, and file paths.
+  --   `version = "1.*"` downloads its prebuilt fuzzy matcher (no Rust needed).
+  --   Keys (insert mode): <Tab> accept, <C-n>/<C-p> move, <C-e> close,
+  --   <C-space> open manually / toggle docs. When no menu is open, <Tab>
+  --   indents as usual. On Neovim 0.11+ it registers
+  --   its LSP capabilities itself, so servers send full completion items.
+  {
+    "saghen/blink.cmp",
+    version = "1.*",
+    event = { "InsertEnter", "CmdlineEnter" },
+    opts = {
+      keymap = { preset = "super-tab" },
+      completion = {
+        documentation = { auto_show = true, auto_show_delay_ms = 300 },
+      },
+      signature = { enabled = true }, -- show parameters while typing a call
+      sources = { default = { "lsp", "path", "buffer" } },
+    },
+  },
 
   -- Paginate: review an agent's changes as a book (local plugin).
   --   Skipped on machines without the checkout, so the config still loads there.
