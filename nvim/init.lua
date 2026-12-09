@@ -28,6 +28,12 @@ vim.opt.shiftwidth = 4       -- spaces per indent step (>>, <<, autoindent)
 vim.opt.softtabstop = 4      -- spaces inserted when you press <Tab>
 vim.opt.expandtab = true     -- insert spaces instead of a real tab character
 
+-- Search ignores case, unless the pattern has a capital letter:
+--   /foo matches foo, Foo, FOO      /Foo matches only Foo
+-- (* and # and :s also ignore case; add \C to a pattern to force exact case.)
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
 -- Reload files changed on disk (e.g. by git or an AI agent in another pane)
 -- when nvim regains focus. tmux's `focus-events on` delivers FocusGained.
 vim.opt.autoread = true
