@@ -436,6 +436,10 @@ require("lazy").setup({
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require("nvim-tree").setup({
+        -- Show git-ignored files/folders too (greyed out); press I in the
+        -- tree to hide them again. Ignored folders are often local-only
+        -- content (e.g. personal data kept out of git) that you still edit.
+        filters = { git_ignored = false },
         on_attach = function(bufnr)
           require("nvim-tree.api").config.mappings.default_on_attach(bufnr)
           -- nvim-tree binds <C-k> to "Info"; drop it so Ctrl-k moves to the
